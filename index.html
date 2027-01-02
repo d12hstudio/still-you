@@ -1,29 +1,195 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name='impact-site-verification' value='ae98b529-2bd7-4704-8b20-28af9341f1dc'>
-<title>너 누구야 지원</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<h1>너 누구야 / Still You? 지원</h1>
-<h2>앱 소개</h2>
-<p>'너 누구야'는 맨정신일 때의 나와 다른 날의 나를 비교하는 앱입니다. 술버릇을 돌아보고 싶은 성인을 위해 만들었습니다. 맨정신일 때 짧은 심사 4개(시간 감각, 판단력, 순발력, 집중력)로 기록을 만들고, 같은 심사를 다시 받으면 일치율과 도장을 보여 줍니다. 나가기 전 서약서, 다음 날 출소 신고서, 달력, 취중진담도 있습니다.</p>
-<p>음주 측정기가 아니며 혈중알코올농도를 추정하지 않습니다. 취했는지, 운전해도 되는지 판단하지 않습니다. 술을 마셨다면 운전하지 마십시오. 계정이 없고 기록은 서버로 보내지 않습니다.</p>
-<p class="note">앱에는 Google AdMob 광고가 있고, 한 번 결제하면 뺄 수 있습니다. 서약서의 음료 링크는 제휴 링크이며, 링크로 구매하면 운영자가 수수료를 받을 수 있습니다.</p>
+<title>너 누구야 · Still You?</title>
+<meta name="description" content="맨정신의 나와 오늘의 나를 대조하는 음주 습관 앱. Compare tonight with your sober self.">
+<style>
+#support ul{list-style:disc;padding-left:20px}#support li{margin-top:10px}#support h2{margin:0 0 8px}#support a{color:var(--ink)}
+/* 색과 모서리는 ios/LastNightMe/Theme.swift 를 따른다 */
+:root{color-scheme:light;--bg:#f4f4f1;--ink:#1a1a1a;--mark:#b0261a;--stamp:#e53d1f;--line:#888884}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ko] [data-l=en],html[lang=en] [data-l=ko]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px;border-bottom:1px solid var(--ink)}
+.brand{font-weight:800;font-size:20px}.brand b{color:var(--stamp);margin-right:8px;font-size:28px;vertical-align:-3px}
+button{font:inherit;min-height:44px;padding:0 16px;background:none;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
+section{padding:72px 0;border-bottom:1px solid var(--ink)}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,60px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:32px}
+h3{font-size:20px}
+p{margin:12px 0 0;text-wrap:balance}
+figure{margin:0}
+img{display:block;width:100%;height:auto}
+.phone{border:2px solid var(--ink);max-width:320px;width:100%;justify-self:center;align-self:start}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:700;border:1px solid var(--ink);text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.off{border-style:dashed;border-color:var(--line)}
+ol,ul{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:680px;margin:0 auto}
+.pair h3{margin-top:16px}
+.stamp{display:inline-block;border:3px double currentColor;padding:2px 12px;font-weight:800;transform:rotate(-3deg)}
+.red{color:var(--mark)}
+.dark{background:var(--ink);color:var(--bg)}
+footer{padding:40px 0 64px}
+footer a{color:var(--ink);display:inline-block;padding:10px 20px 10px 0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+@media (max-width:760px){
+  section{padding:48px 0}
+  .two,.cards{grid-template-columns:1fr;gap:32px}
+  .rows li{grid-template-columns:1fr;gap:4px}
+  .pair{gap:12px}
+  .stores .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="brand"><b aria-hidden="true">?</b><span data-l="ko">너 누구야</span><span data-l="en">Still You?</span></span>
+  <button type="button" id="lang"><span data-l="ko" lang="en">English</span><span data-l="en" lang="ko">한국어</span></button>
+</div></header>
+
+<main>
+<section><div class="wrap two">
+  <div>
+    <h1><span data-l="ko">맨정신의 나와<br>대조해 드립니다</span><span data-l="en">Tonight you,<br>checked against<br>sober you</span></h1>
+    <p><span data-l="ko">술버릇을 돌아보고 싶은 성인을 위한 음주 습관 앱입니다.</span><span data-l="en">A drinking-habit app for adults who want to look at how they drink.</span></p>
+    <div class="stores">
+      <a class="btn main" data-l="ko" href="https://apps.apple.com/kr/app/id6831506370">App Store 에서 받기</a>
+      <a class="btn main" data-l="en" href="https://apps.apple.com/us/app/id6831506370">Download on the App Store</a>
+      <span class="btn off"><span data-l="ko">Google Play 준비 중</span><span data-l="en">Google Play coming soon</span></span>
+    </div>
+  </div>
+  <figure class="phone">
+    <img data-l="ko" src="landing-img/home-ko.jpg" width="600" height="1304" alt="홈 화면. 본인 확인을 시작하겠습니다.">
+    <img data-l="en" src="landing-img/home-en.jpg" width="441" height="875" alt="Home screen. I will start the identity check.">
+  </figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-l="ko">확인은 세 단계입니다</span><span data-l="en">Three steps</span></h2>
+  <ol class="rows">
+    <li><h3><span data-l="ko">1. 맨정신 지문</span><span data-l="en">1. Sober prints</span></h3><span><span data-l="ko">맨정신일 때 짧은 심사 네 가지를 받습니다.</span><span data-l="en">Take four short inspections while sober.</span></span></li>
+    <li><h3><span data-l="ko">2. 술자리 심사</span><span data-l="en">2. On a night out</span></h3><span><span data-l="ko">같은 심사를 다시 받습니다.</span><span data-l="en">Take the same inspections again.</span></span></li>
+    <li><h3><span data-l="ko">3. 도장</span><span data-l="en">3. The stamp</span></h3><span><span data-l="ko">평소의 나와 얼마나 다른지 찍어 드립니다.</span><span data-l="en">It shows how far tonight is from your usual.</span></span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-l="ko">심사 네 가지</span><span data-l="en">Four inspections</span></h2>
+  <ul class="rows">
+    <li><h3><span data-l="ko">시간 감각</span><span data-l="en">Timing</span></h3><span><span data-l="ko">속으로 10초를 세고 멈추십시오.</span><span data-l="en">Count to ten in your head, then press Stop.</span></span></li>
+    <li><h3><span data-l="ko">판단력</span><span data-l="en">Judgment</span></h3><span><span data-l="ko">빨간 점과 검은 점 중 많은 쪽과 확신을 고르십시오.</span><span data-l="en">Pick which color had more dots, and how sure you are.</span></span></li>
+    <li><h3><span data-l="ko">순발력</span><span data-l="en">Reflexes</span></h3><span><span data-l="ko">빨간 원이 뜨면 누르십시오.</span><span data-l="en">Tap when the red circle appears.</span></span></li>
+    <li><h3><span data-l="ko">집중력</span><span data-l="en">Focus</span></h3><span><span data-l="ko">둥근 도장은 누르고 세모 도장은 누르지 마십시오.</span><span data-l="en">Tap a round stamp. Do not tap a triangle stamp.</span></span></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-l="ko">결과는 도장으로</span><span data-l="en">The result is a stamp</span></h2>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div><span class="stamp"><span data-l="ko">본인 확인 완료</span><span data-l="en">Cleared</span></span>
+      <p><span data-l="ko">맨정신의 나와 비슷합니다.</span><span data-l="en">Close to your sober self.</span></p></div>
+    <div><span class="stamp red"><span data-l="ko">구치소</span><span data-l="en">Lockup</span></span>
+      <p><span data-l="ko">일치율이 50% 미만이면 아침 6시까지 심사를 쉽니다.</span><span data-l="en">Under a 50% match: no more inspections until 6 a.m.</span></p></div>
+  </div>
+  <div class="pair" style="margin-top:40px" data-l="ko">
+    <figure class="phone"><img src="landing-img/match-ko.jpg" width="600" height="1189" alt="예시 결과 서류, 일치율 94%" loading="lazy"></figure>
+    <figure class="phone"><img src="landing-img/held-ko.jpg" width="600" height="1304" alt="예시 결과 서류, 일치율 0%" loading="lazy"></figure>
+  </div>
+  <figure class="phone" style="margin:40px auto 0" data-l="en"><img src="landing-img/held-en.jpg" width="441" height="875" alt="Sample inspection record stamped no match" loading="lazy"></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span data-l="ko">다음 날에도 남습니다</span><span data-l="en">Still there the next day</span></h2>
+  <div class="pair">
+    <div>
+      <figure class="phone"><img src="landing-img/calendar-ko.jpg" width="600" height="1304" alt="달력 화면" loading="lazy"></figure>
+      <h3><span data-l="ko">달력</span><span data-l="en">Calendar</span></h3>
+      <p><span data-l="ko">날마다 받은 도장을 봅니다.</span><span data-l="en">See each day's stamp.</span></p>
+    </div>
+    <div>
+      <figure class="phone"><img src="landing-img/release-ko.jpg" width="600" height="1304" alt="출소 신고서. 어젯밤 약속을 지키셨습니까?" loading="lazy"></figure>
+      <h3><span data-l="ko">출소 신고서</span><span data-l="en">Release form</span></h3>
+      <p><span data-l="ko">어젯밤 약속을 지켰는지 적습니다.</span><span data-l="en">Note whether you kept last night's promise.</span></p>
+    </div>
+  </div>
+  <p data-l="en" style="text-align:center">These two screens are shown in Korean.</p>
+</div></section>
+
+<section class="dark"><div class="wrap two">
+  <div>
+    <h2><span data-l="ko">심사 기록은<br>서버로 안 보냅니다</span><span data-l="en">Your records are<br>never sent to us</span></h2>
+    <p><span data-l="ko">회원 가입이 없습니다.</span><span data-l="en">No account needed.</span></p>
+  </div>
+  <div>
+    <h3><span data-l="ko">이 앱이 하지 않는 것</span><span data-l="en">What it does not do</span></h3>
+    <p><span data-l="ko">음주 측정기가 아니며 혈중알코올농도를 추정하지 않습니다.</span><span data-l="en">It is not a breathalyzer and does not estimate blood alcohol.</span></p>
+    <p><span data-l="ko">취했는지, 운전해도 되는지 판단하지 않습니다. 술을 마셨다면 운전하지 마십시오.</span><span data-l="en">It does not judge whether you are drunk or can drive. If you have been drinking, do not drive.</span></p>
+    <p><span data-l="ko">의료 기기가 아닙니다.</span><span data-l="en">It is not a medical device.</span></p>
+  </div>
+</div></section>
+<section id="support"><div class="wrap">
+<div data-l="ko">
 <h2>지원</h2>
 <p>앱 사용 중 문제가 있거나 궁금한 점이 있으면 메일로 알려 주십시오.</p>
 <p>연락처: <a href="mailto:d12hstudio+stillyou@gmail.com">d12hstudio+stillyou@gmail.com</a></p>
 <h2>자주 묻는 것</h2>
 <ul>
-<li><b>기록은 어디에 저장됩니까?</b> 이 기기에 저장합니다. 서버로 보내지 않아 운영자는 볼 수 없습니다.</li>
-<li><b>기록을 지우려면?</b> 설정의 "모두 삭제"를 누르거나 앱을 지우십시오.</li>
-<li><b>기록을 옮기려면?</b> 설정의 내보내기로 파일을 만들고, 새 기기에서 가져오기로 읽으십시오.</li>
-<li><b>광고를 없애려면?</b> 설정의 "광고 제거"에서 한 번 결제합니다. 다시 설치했다면 같은 화면의 "구매 복원"을 누르십시오.</li>
+<li><b>기록은 어디에 저장됩니까?</b> 이 기기에 저장됩니다. 운영자는 볼 수 없습니다. 아이폰의 기기 백업(iCloud 또는 컴퓨터)을 켜 두었다면 Apple 백업에 들어갈 수 있습니다.</li>
+<li><b>기록을 백업하거나 새 기기로 옮기려면?</b> 설정의 "기록 옮기기"에서 "내보내기"로 파일을 만들고, 새 기기에서 "가져오기"로 읽으십시오. 진술과 녹음, 도장, 자진 신고, 서약, 아침 답, 서명이 들어가고, 심사 기록은 "심사 기록도 넣기"를 켜야 들어갑니다. 이름과 설정은 들어가지 않습니다. 이미 있는 항목은 건너뜁니다.</li>
+<li><b>기록을 지우려면?</b> 설정의 "모두 삭제"를 누르고 두 번 확인하면 기록, 진술, 녹음, 자진 신고를 지웁니다. 되돌릴 수 없습니다. 앱을 지워도 됩니다. 따로 내보낸 파일은 직접 지우십시오.</li>
+<li><b>배달 앱 잠금이 됩니까?</b> iPhone은 1.7 버전부터 됩니다(1.6에는 없습니다). 고른 앱을 구치소에 가거나 귀가 시각이 지난 밤에 정한 시간(처음 값 오후 10시~오전 6시) 동안 잠급니다. 스크린 타임 권한이 필요합니다.</li>
+<li><b>잠긴 앱을 바로 풀려면?</b> 잠금이 들어간 버전에서 설정의 "배달 앱 잠그기"를 열고 "비상 해제"를 누르십시오. 벌은 없고, 그 밤은 다시 잠그지 않습니다.</li>
+<li><b>광고를 없앨 수 있습니까?</b> 1.6까지는 광고가 없습니다. 광고가 들어가는 1.7 버전부터 설정의 "광고 제거"에서 한 번 결제하는 평생 이용권을 살 수 있습니다. 다시 설치했다면 "구매 복원"을 누르십시오. "모두 삭제"를 해도 이용권은 남습니다.</li>
 <li><b>음주 측정기입니까?</b> 아닙니다. 혈중알코올농도를 추정하지 않으며 운전해도 되는지 판단하지 않습니다. 술을 마셨다면 운전하지 마십시오.</li>
 </ul>
-<p><a href="terms.html">이용약관 · Terms of Use</a><br><a href="privacy.html">개인정보처리방침 · Privacy Policy</a></p>
-<hr>
-<h2>About (English)</h2>
-<p>Still You? is an app for adults who want to look at how they drink. Take four short inspections while sober, take them again another day, and the app shows a match rate and a stamp. It also has a pledge, a morning check-in, a calendar and Drunk Talk. It is not a breathalyzer, does not estimate blood alcohol, and does not tell you whether you are drunk or can drive. If you have been drinking, do not drive. No account is needed and your records are not sent to a server.</p>
-<p class="note">The app shows Google AdMob ads, and a one-time purchase removes them (Settings, "Remove ads"). Drink links in the pledge are affiliate links, and the operator may earn a commission.</p>
-<h2>Support (English)</h2>
-<p>Questions or problems: <a href="mailto:d12hstudio+stillyou@gmail.com">d12hstudio+stillyou@gmail.com</a>. To remove your records, use "Delete all" in Settings or delete the app.</p>
-</main></body></html>
+<p>1.7 버전부터 Google AdMob 광고가 있고, 한 번 결제하면 뺄 수 있습니다.</p>
+<p>앱 안에 제휴 링크가 표시될 수 있고, 링크로 구매가 이뤄지면 운영자가 수수료를 받을 수 있습니다.</p>
+</div>
+<div data-l="en" lang="en">
+<h2>Support</h2>
+<p>Questions or problems: <a href="mailto:d12hstudio+stillyou@gmail.com">d12hstudio+stillyou@gmail.com</a>.</p>
+<ul>
+<li><b>Where are my records?</b> On your device. The operator cannot see them. If iPhone device backup (iCloud or computer) is on, they may be included in Apple's backup.</li>
+<li><b>Backup or a new phone?</b> In Settings, open "Move my records", tap "Export", then "Import" on the new device. Statements, voice recordings, stamps, self-reports, pledges, morning answers and signatures are included; inspection records only if "Include inspection records" is on. Your name and settings are not included.</li>
+<li><b>Deleting records?</b> Use "Delete all" in Settings (asks twice, cannot be undone) or delete the app. Remove exported files yourself.</li>
+<li><b>Delivery app lock?</b> On iPhone from version 1.7 (not in 1.6). It locks the apps you pick for set hours (10 PM to 6 AM by default) on a night you are held or past your home time, and needs Screen Time permission. To unlock at once, open "Lock delivery apps" in Settings and tap "Emergency release". There is no penalty.</li>
+<li><b>Removing ads?</b> There are no ads up to version 1.6. From version 1.7, which adds them, a one-time lifetime purchase is under "Remove ads" in Settings. After reinstalling, tap "Restore purchase".</li>
+</ul>
+<p>From version 1.7 the app shows Google AdMob ads, and a one-time purchase removes them.</p>
+<p>The app may show affiliate links, and the operator may earn a commission on purchases made through them.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="stores" style="margin:0 0 24px">
+    <a class="btn main" data-l="ko" href="https://apps.apple.com/kr/app/id6831506370">App Store 에서 받기</a>
+    <a class="btn main" data-l="en" href="https://apps.apple.com/us/app/id6831506370">Download on the App Store</a>
+  </div>
+  <p><span data-l="ko">화면의 기록은 예시입니다. 사는 곳에서 술을 마실 수 있는 나이의 사람을 위한 앱입니다.</span><span data-l="en">Records on screen are samples. For people of legal drinking age where they live.</span></p>
+  <p>
+    <a href="terms.html"><span data-l="ko">이용약관</span><span data-l="en">Terms of Use</span></a>
+    <a href="privacy.html"><span data-l="ko">개인정보처리방침</span><span data-l="en">Privacy Policy</span></a>
+    <a href="mailto:d12hstudio+stillyou@gmail.com">d12hstudio+stillyou@gmail.com</a>
+  </p>
+</div></footer>
+
+<script>
+const root=document.documentElement;
+const set=l=>{root.lang=l;document.title=l==='ko'?'너 누구야':'Still You?'};
+const q=new URLSearchParams(location.search).get('lang');
+set(q==='ko'||q==='en'?q:navigator.language.startsWith('ko')?'ko':'en');
+document.getElementById('lang').onclick=()=>set(root.lang==='ko'?'en':'ko');
+</script>
+</body>
+</html>
